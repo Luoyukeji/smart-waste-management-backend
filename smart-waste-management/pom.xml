@@ -12,35 +12,36 @@
     <name>智能垃圾分类管理系统</name>
     <description>基于Spring Boot 3.2.x和Spring Cloud 2023.x的智能垃圾分类微服务系统</description>
 
-    <!-- 模块声明 -->
+    <!-- 模块管理 -->
     <modules>
         <module>smart-waste-common</module>
         <module>smart-waste-gateway</module>
+        <module>smart-waste-user</module>
     </modules>
 
     <!-- 父项目 -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.18</version>
+        <version>3.2.0</version>
         <relativePath/>
     </parent>
 
     <!-- 属性管理 -->
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         
         <!-- Spring Cloud版本 -->
-        <spring-cloud.version>2021.0.8</spring-cloud.version>
+        <spring-cloud.version>2023.0.0</spring-cloud.version>
         
         <!-- Spring Cloud Alibaba版本 -->
-        <spring-cloud-alibaba.version>2021.0.5.0</spring-cloud-alibaba.version>
+        <spring-cloud-alibaba.version>2023.0.1.0</spring-cloud-alibaba.version>
         
         <!-- 常用依赖版本 -->
-        <mybatis-plus.version>3.5.4.1</mybatis-plus.version>
+        <mybatis-plus.version>3.5.7</mybatis-plus.version>
         <knife4j.version>4.3.0</knife4j.version>
         <mysql.version>8.0.33</mysql.version>
         <redis.version>3.2.4</redis.version>
@@ -142,6 +143,7 @@
                         <source>${maven.compiler.source}</source>
                         <target>${maven.compiler.target}</target>
                         <encoding>${project.build.sourceEncoding}</encoding>
+                        <!-- 明确禁用release参数，强制使用source/target -->
                         <compilerArgs>
                             <arg>-source</arg>
                             <arg>${maven.compiler.source}</arg>
@@ -149,6 +151,8 @@
                             <arg>${maven.compiler.target}</arg>
                         </compilerArgs>
                         <parameters>true</parameters>
+                        <!-- 显式禁用release参数 -->
+                        <release combine.self="override"/>
                     </configuration>
                 </plugin>
 

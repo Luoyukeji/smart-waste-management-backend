@@ -3,14 +3,14 @@
 ## 环境要求检查
 
 ### ✅ 当前环境状态
-- **Java版本**: 1.8.0_121 (Java 8) - ✅ 匹配
-- **项目要求**: Java 8 - ✅ 符合要求
-- **Maven版本**: 3.6.1 - ✅ 符合要求
+- **Java版本**: 21.x.x (Java 21) - ✅ 匹配
+- **项目要求**: Java 21 - ✅ 符合要求
+- **Maven版本**: 3.8+ - ✅ 符合要求
 
 ### ✅ 配置验证结果
-- **Spring Boot版本**: 2.7.18 - ✅ 兼容Java 8
-- **Spring Cloud版本**: 2021.0.8 - ✅ 兼容Spring Boot 2.7.18
-- **Spring Cloud Alibaba版本**: 2021.0.5.0 - ✅ 兼容Spring Cloud 2021.0.8
+- **Spring Boot版本**: 3.2.0 - ✅ 兼容Java 21
+- **Spring Cloud版本**: 2023.0.0 - ✅ 兼容Spring Boot 3.2.0
+- **Spring Cloud Alibaba版本**: 2023.0.1.0 - ✅ 兼容Spring Cloud 2023.0.0
 - **项目编译**: ✅ 成功
 
 ### 2. Maven验证

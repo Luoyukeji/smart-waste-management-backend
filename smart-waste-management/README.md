@@ -18,7 +18,7 @@ smart-waste-management/
 
 - **Spring Boot**: 3.2.0
 - **Spring Cloud**: 2023.0.0
-- **Java**: 17
+- **Java**: 21
 - **Maven**: 3.8+
 
 ## 版本管理
@@ -28,10 +28,10 @@ smart-waste-management/
 ### 核心版本
 - Spring Boot: 3.2.0
 - Spring Cloud: 2023.0.0
-- Java: 17
+- Java: 21
 
 ### 常用依赖版本
-- MyBatis Plus: 3.5.4.1
+- MyBatis Plus: 3.5.7
 - Knife4j: 4.3.0
 - MySQL: 8.0.33
 - Redis: 3.2.4
@@ -41,7 +41,7 @@ smart-waste-management/
 
 ## 开发环境要求
 
-- JDK 17+
+- JDK 21+
 - Maven 3.8+
 - MySQL 8.0+
 - Redis 6.0+
