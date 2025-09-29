@@ -1,0 +1,12 @@
+com\smartwaste\common\result\PageResult.class
+com\smartwaste\common\constant\Constants$Order.class
+com\smartwaste\common\constant\Constants$Device.class
+com\smartwaste\common\constant\Constants$Alert.class
+com\smartwaste\common\constant\Constants$Status.class
+com\smartwaste\common\constant\Constants$Time.class
+com\smartwaste\common\constant\Constants$User.class
+com\smartwaste\common\entity\BaseEntity.class
+com\smartwaste\common\constant\Constants$Config.class
+com\smartwaste\common\constant\Constants$HttpStatus.class
+com\smartwaste\common\result\Result.class
+com\smartwaste\common\constant\Constants.class

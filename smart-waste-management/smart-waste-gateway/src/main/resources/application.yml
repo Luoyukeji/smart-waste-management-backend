@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smart-waste-gateway
+  
+  # Nacos配置
+  cloud:
+    nacos:
+      discovery:
+        # Nacos服务器地址
+        server-addr: localhost:8848
+        # 命名空间（默认public）
+        namespace: public
+        # 分组（默认DEFAULT_GROUP）
+        group: DEFAULT_GROUP
+        # 集群名称
+        cluster-name: DEFAULT
+        # 服务注册IP
+        ip: 
+        # 服务注册端口
+        port: ${server.port}
+        # 服务权重（默认1）
+        weight: 1
+        # 是否启用服务注册
+        enabled: true
+    
+    # 网关配置
+    gateway:
+      # 启用服务发现
+      discovery:
+        locator:
+          enabled: true
+          # 服务ID小写
+          lower-case-service-id: true
+      
+      # 默认路由配置（空配置）
+      routes: []
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# 日志配置
+logging:
+  level:
+    com.smartwaste.gateway: INFO
+    org.springframework.cloud.gateway: INFO
