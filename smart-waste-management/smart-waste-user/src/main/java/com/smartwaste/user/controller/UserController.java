@@ -162,4 +162,23 @@ public class UserController {
             return Result.error("登录失败");
         }
     }
+
+    /**
+     * 检查用户是否存在
+     * GET /users/check/{userId}
+     * 
+     * @param userId 用户ID
+     * @return 检查结果
+     */
+    @GetMapping("/check/{userId}")
+    public Result<Boolean> checkUserExists(@PathVariable @NotNull(message = "用户ID不能为空") Long userId) {
+        log.info("检查用户是否存在，用户ID：{}", userId);
+        try {
+            boolean exists = userService.checkUserExists(userId);
+            return Result.success(exists ? "用户存在" : "用户不存在", exists);
+        } catch (Exception e) {
+            log.error("检查用户存在性失败，用户ID：{}", userId, e);
+            return Result.error("检查用户存在性失败");
+        }
+    }
 }

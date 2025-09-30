@@ -5,26 +5,24 @@ spring:
   application:
     name: smart-waste-gateway
   
-  # Nacos配置
+  # Nacos配置 - 禁用Nacos
   cloud:
     nacos:
       discovery:
-        # Nacos服务器地址
-        server-addr: localhost:8848
-        # 命名空间（默认public）
-        namespace: public
-        # 分组（默认DEFAULT_GROUP）
-        group: DEFAULT_GROUP
-        # 集群名称
-        cluster-name: DEFAULT
-        # 服务注册IP
-        ip: 
-        # 服务注册端口
-        port: ${server.port}
-        # 服务权重（默认1）
-        weight: 1
-        # 是否启用服务注册
-        enabled: true
+        enabled: false
+  
+  # Redis配置 - 使用本地Redis
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: 
+      database: 0
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
     
     # 网关配置
     gateway:
@@ -35,8 +33,39 @@ spring:
           # 服务ID小写
           lower-case-service-id: true
       
-      # 默认路由配置（空配置）
-      routes: []
+      # 路由配置
+      routes:
+        # 用户服务路由
+        - id: smart-waste-user-route
+          uri: lb://smart-waste-user
+          predicates:
+            - Path=/user/**
+          filters:
+            - StripPrefix=1
+        
+        # 设备服务路由
+        - id: smart-waste-device-route
+          uri: lb://smart-waste-device
+          predicates:
+            - Path=/device/**
+          filters:
+            - StripPrefix=1
+        
+        # 订单服务路由
+        - id: smart-waste-order-route
+          uri: lb://smart-waste-order
+          predicates:
+            - Path=/order/**
+          filters:
+            - StripPrefix=1
+        
+        # 告警服务路由
+        - id: smart-waste-alert-route
+          uri: lb://smart-waste-alert
+          predicates:
+            - Path=/alert/**
+          filters:
+            - StripPrefix=1
 
 # 管理端点配置
 management:

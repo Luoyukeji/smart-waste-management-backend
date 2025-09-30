@@ -8,7 +8,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 
  * @author SmartWaste
  */
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {
+    "com.smartwaste.gateway",
+    "com.smartwaste.common"  // 添加 common 包扫描
+})
 public class GatewayApplication {
     
     public static void main(String[] args) {

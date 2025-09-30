@@ -17,6 +17,9 @@
         <module>smart-waste-common</module>
         <module>smart-waste-gateway</module>
         <module>smart-waste-user</module>
+        <module>smart-waste-device</module>
+        <module>smart-waste-order</module>
+        <module>smart-waste-alert</module>
     </modules>
 
     <!-- 父项目 -->
@@ -41,11 +44,11 @@
         <spring-cloud-alibaba.version>2023.0.1.0</spring-cloud-alibaba.version>
         
         <!-- 常用依赖版本 -->
-        <mybatis-plus.version>3.5.7</mybatis-plus.version>
+        <mybatis-plus.version>3.5.5</mybatis-plus.version>
         <knife4j.version>4.3.0</knife4j.version>
         <mysql.version>8.0.33</mysql.version>
         <redis.version>3.2.4</redis.version>
-        <fastjson.version>2.0.42</fastjson.version>
+        <jackson.version>2.16.1</jackson.version>
         <hutool.version>5.8.22</hutool.version>
         <jjwt.version>0.12.3</jjwt.version>
     </properties>
@@ -88,7 +91,7 @@
             <!-- 数据库 -->
             <dependency>
                 <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
+                <artifactId>mysql-connector-j</artifactId>
                 <version>${mysql.version}</version>
             </dependency>
 
@@ -96,14 +99,25 @@
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter-data-redis</artifactId>
+                <version>${redis.version}</version>
             </dependency>
 
-            <!-- JSON处理 -->
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>fastjson2</artifactId>
-                <version>${fastjson.version}</version>
-            </dependency>
+            <!-- JSON处理 - Jackson -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
 
             <!-- 工具类 -->
             <dependency>
@@ -113,21 +127,28 @@
             </dependency>
 
             <!-- JWT -->
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-api</artifactId>
-                <version>${jjwt.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-impl</artifactId>
-                <version>${jjwt.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt-jackson</artifactId>
-                <version>${jjwt.version}</version>
-            </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.32</version>
+        </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -140,19 +161,12 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.11.0</version>
                     <configuration>
-                        <source>${maven.compiler.source}</source>
-                        <target>${maven.compiler.target}</target>
+                        <source>21</source>
+                        <target>21</target>
                         <encoding>${project.build.sourceEncoding}</encoding>
-                        <!-- 明确禁用release参数，强制使用source/target -->
-                        <compilerArgs>
-                            <arg>-source</arg>
-                            <arg>${maven.compiler.source}</arg>
-                            <arg>-target</arg>
-                            <arg>${maven.compiler.target}</arg>
-                        </compilerArgs>
-                        <parameters>true</parameters>
-                        <!-- 显式禁用release参数 -->
-                        <release combine.self="override"/>
+                        <!-- 强制使用Java 21 -->
+                        <fork>true</fork>
+                        <executable>C:\Program Files\Java\jdk-21\bin\javac.exe</executable>
                     </configuration>
                 </plugin>
 
@@ -162,12 +176,20 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>3.2.0</version>
                 <configuration>
-                    <skip>true</skip>
+                    <skip>true</skip>  <!-- 默认跳过，只在需要打包的模块中启用 -->
                 </configuration>
+            </plugin>
+            
+            <!-- Lombok Maven Plugin -->
+            <plugin>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok-maven-plugin</artifactId>
+                <version>1.18.20.0</version>
                 <executions>
                     <execution>
+                        <phase>generate-sources</phase>
                         <goals>
-                            <goal>repackage</goal>
+                            <goal>delombok</goal>
                         </goals>
                     </execution>
                 </executions>
@@ -178,9 +200,14 @@
     <!-- 仓库配置 -->
     <repositories>
         <repository>
+            <id>central</id>
+            <name>Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>
+        <repository>
             <id>aliyun</id>
             <name>阿里云公共仓库</name>
-            <url>https://maven.aliyun.com/repository/public</url>
+            <url>https://maven.aliyun.com/nexus/content/groups/public/</url>
         </repository>
         <repository>
             <id>spring-milestones</id>
@@ -191,9 +218,14 @@
 
     <pluginRepositories>
         <pluginRepository>
+            <id>central</id>
+            <name>Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </pluginRepository>
+        <pluginRepository>
             <id>aliyun</id>
             <name>阿里云公共仓库</name>
-            <url>https://maven.aliyun.com/repository/public</url>
+            <url>https://maven.aliyun.com/nexus/content/groups/public/</url>
         </pluginRepository>
     </pluginRepositories>
 </project>

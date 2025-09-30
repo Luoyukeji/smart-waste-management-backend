@@ -4,9 +4,10 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * 统一响应结果类
- *
- * @param <T> 数据类型
+ * 统一响应结果封装类
+ * 
+ * @author SmartWaste Team
+ * @version 1.0.0
  */
 @Data
 public class Result<T> implements Serializable {
@@ -37,6 +38,12 @@ public class Result<T> implements Serializable {
         this.timestamp = System.currentTimeMillis();
     }
     
+    public Result(Integer code, String message) {
+        this.code = code;
+        this.message = message;
+        this.timestamp = System.currentTimeMillis();
+    }
+    
     public Result(Integer code, String message, T data) {
         this.code = code;
         this.message = message;
@@ -45,14 +52,14 @@ public class Result<T> implements Serializable {
     }
     
     /**
-     * 成功响应
+     * 成功响应（无数据）
      */
     public static <T> Result<T> success() {
-        return success(null);
+        return new Result<>(200, "操作成功");
     }
     
     /**
-     * 成功响应
+     * 成功响应（有数据）
      */
     public static <T> Result<T> success(T data) {
         return new Result<>(200, "操作成功", data);
@@ -66,28 +73,28 @@ public class Result<T> implements Serializable {
     }
     
     /**
-     * 失败响应
-     */
-    public static <T> Result<T> error() {
-        return error(500, "操作失败");
-    }
-    
-    /**
-     * 失败响应
+     * 错误响应
      */
     public static <T> Result<T> error(String message) {
-        return error(500, message);
+        return new Result<>(500, message);
     }
     
     /**
-     * 失败响应
+     * 错误响应（自定义状态码）
      */
     public static <T> Result<T> error(Integer code, String message) {
-        return new Result<>(code, message, null);
+        return new Result<>(code, message);
     }
     
     /**
-     * 判断是否成功
+     * 错误响应（自定义状态码和数据）
+     */
+    public static <T> Result<T> error(Integer code, String message, T data) {
+        return new Result<>(code, message, data);
+    }
+    
+    /**
+     * 判断响应是否成功
      */
     public boolean isSuccess() {
         return this.code != null && this.code == 200;

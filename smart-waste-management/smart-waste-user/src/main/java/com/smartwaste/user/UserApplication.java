@@ -11,7 +11,10 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  * @author SmartWaste Team
  * @version 1.0.0
  */
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {
+    "com.smartwaste.user",
+    "com.smartwaste.common"  // 添加 common 包扫描
+})
 @EnableDiscoveryClient
 @MapperScan("com.smartwaste.user.mapper")
 public class UserApplication {

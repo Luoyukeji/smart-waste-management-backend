@@ -35,7 +35,7 @@ smart-waste-management/
 - Knife4j: 4.3.0
 - MySQL: 8.0.33
 - Redis: 3.2.4
-- FastJSON: 2.0.42
+- Jackson: 2.16.1
 - Hutool: 5.8.22
 - JWT: 0.12.3
 

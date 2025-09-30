@@ -60,4 +60,21 @@ public interface UserService extends IService<User> {
      * @return 登录成功返回token，失败返回null
      */
     String login(String username, String password);
+
+    /**
+     * 验证token是否有效
+     * 
+     * @param userId 用户ID
+     * @param token 待验证的token
+     * @return true表示token有效，false表示token无效
+     */
+    boolean validateToken(Long userId, String token);
+
+    /**
+     * 检查用户是否存在
+     * 
+     * @param userId 用户ID
+     * @return true表示用户存在，false表示用户不存在
+     */
+    boolean checkUserExists(Long userId);
 }
